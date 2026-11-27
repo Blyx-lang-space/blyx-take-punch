@@ -1,10 +1,12 @@
 # Take Punch
 
-![Package logo](https://github.com/Rahulchaube1/blyx-take-punch/raw/v0.1.1/editor/icon.png)
+![Sword-billed hummingbird](https://github.com/Rahulchaube1/blyx-take-punch/raw/v0.1.2/editor/icon.png)
 
 Punch a recording in and out on a monotonic sample clock and retain the captured duration.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Sword-billed hummingbird.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo take_punch@0.1.1
+nest demo take_punch@0.1.2
 blyxc native-run take_punch-demo/main.blyx
 ```
 
-Install with `nest add take_punch@0.1.1` and import `vendor::take_punch::take_punch`.
+Install with `nest add take_punch@0.1.2` and import `vendor::take_punch::take_punch`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 
