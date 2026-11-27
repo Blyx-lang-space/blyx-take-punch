@@ -1,0 +1,39 @@
+use std::cli;
+use std::text;
+use vendor::take_punch::take_punch;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = take_punch_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = take_punch_step(live, args_at(arguments, i), text_number(input));
+            let command = take_punch_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = take_punch_start();
+    state = take_punch_step(state, "cue", 90.0);
+    println!(take_punch_command(state));
+    state = take_punch_step(state, "punch", 100.0);
+    println!(take_punch_command(state));
+    state = take_punch_step(state, "out", 99.0);
+    println!(take_punch_command(state));
+    state = take_punch_step(state, "out", 130.0);
+    println!(take_punch_command(state));
+    state = take_punch_step(state, "keep", 0.0);
+    println!(take_punch_command(state));
+}

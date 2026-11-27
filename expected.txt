@@ -1,0 +1,5 @@
+remember_marker
+start_capture
+reject
+stop_capture
+catalog_take

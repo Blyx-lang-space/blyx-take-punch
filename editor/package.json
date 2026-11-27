@@ -1,0 +1,28 @@
+{
+  "name": "blyx-take-punch",
+  "displayName": "Take Punch for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Punch a recording in and out on a monotonic sample clock and retain the captured duration.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/take_punch.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-take-punch.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

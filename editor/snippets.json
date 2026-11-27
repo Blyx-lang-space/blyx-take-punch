@@ -1,0 +1,27 @@
+{
+  "take_punch_start": {
+    "prefix": "take_punch_start",
+    "body": "take_punch_start()",
+    "description": "Take Punch \u00b7 Punch a recording in and out on a monotonic sample clock and retain the captured duration."
+  },
+  "take_punch_step": {
+    "prefix": "take_punch_step",
+    "body": "take_punch_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Take Punch \u00b7 Punch a recording in and out on a monotonic sample clock and retain the captured duration."
+  },
+  "take_punch_command": {
+    "prefix": "take_punch_command",
+    "body": "take_punch_command(${1:snapshot})",
+    "description": "Take Punch \u00b7 Punch a recording in and out on a monotonic sample clock and retain the captured duration."
+  },
+  "take_punch_replay": {
+    "prefix": "take_punch_replay",
+    "body": "take_punch_replay(${1:events}, ${2:values})",
+    "description": "Take Punch \u00b7 Punch a recording in and out on a monotonic sample clock and retain the captured duration."
+  },
+  "Import take_punch": {
+    "prefix": "use_take_punch",
+    "body": "use vendor::take_punch::take_punch;",
+    "description": "Import the installed Take Punch module"
+  }
+}
