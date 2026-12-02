@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use take_punch;
+
+pub fn take_punch_verify_install() -> i64 {
+    let mut state = take_punch_start();
+    state = take_punch_step(state, "cue", 90.0);
+    if (take_punch_command(state)) != "remember_marker" { return 1; }
+    state = take_punch_step(state, "punch", 100.0);
+    if (take_punch_command(state)) != "start_capture" { return 2; }
+    state = take_punch_step(state, "out", 99.0);
+    if (take_punch_command(state)) != "reject" { return 3; }
+    state = take_punch_step(state, "out", 130.0);
+    if (take_punch_command(state)) != "stop_capture" { return 4; }
+    state = take_punch_step(state, "keep", 0.0);
+    if (take_punch_command(state)) != "catalog_take" { return 5; }
+    if (len(take_punch_step([], "bad", 0.0))) != 0 { return 6; }
+    if (take_punch_command(take_punch_step(take_punch_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(take_punch_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "cue");
+    events = args_push(events, "punch");
+    events = args_push(events, "out");
+    events = args_push(events, "keep");
+    if (take_punch_command(take_punch_replay(events, [90, 100, 130, 0]))) != "catalog_take" { return 9; }
+    let branch_0 = take_punch_step([0, 0, 0], "cue", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && take_punch_command(branch_0) == "remember_marker") != true { return 10; }
+    let branch_1 = take_punch_step([1, 0, 0], "punch", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && take_punch_command(branch_1) == "start_capture") != true { return 11; }
+    let branch_2 = take_punch_step([2, 0, 0], "out", 1.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 1.0 && take_punch_command(branch_2) == "stop_capture") != true { return 12; }
+    let branch_3 = take_punch_step([3, 0, 0], "discard", 0.0);
+    if (at(branch_3, 0) == 0.0 && at(branch_3, 1) == 0.0 && take_punch_command(branch_3) == "drop_take") != true { return 13; }
+    let branch_4 = take_punch_step([3, 0, 0], "keep", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && take_punch_command(branch_4) == "catalog_take") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn take_punch_check_name(code: i64) -> str {
+    if code == 1 { return "cue 90.0: remember_marker"; }
+    if code == 2 { return "punch 100.0: start_capture"; }
+    if code == 3 { return "out 99.0: reject"; }
+    if code == 4 { return "out 130.0: stop_capture"; }
+    if code == 5 { return "keep 0.0: catalog_take"; }
+    if code == 6 { return "len(take_punch_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "take_punch_command(take_punch_step(take_punch_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(take_punch_replay(args_new(), [1]))"; }
+    if code == 9 { return "take_punch_command(take_punch_replay(events, [90, 100, 130, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && take_punch_command(branch_0) == \"remember_marker\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && take_punch_command(branch_1) == \"start_capture\""; }
+    if code == 12 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 1.0 && take_punch_command(branch_2) == \"stop_capture\""; }
+    if code == 13 { return "at(branch_3, 0) == 0.0 && at(branch_3, 1) == 0.0 && take_punch_command(branch_3) == \"drop_take\""; }
+    if code == 14 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && take_punch_command(branch_4) == \"catalog_take\""; }
+    ""
+}
