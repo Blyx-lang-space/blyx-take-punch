@@ -1,0 +1,23 @@
+use std::cli;
+use take_punch;
+use batch;
+
+fn main() {
+    let first = take_punch_replay_chunk(take_punch_start(), args_push(args_push(args_new(), "cue"), "unrecognized"), [90.0, 0]);
+    let checkpoint = take_punch_resume(first);
+    let tail = take_punch_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "punch"), "out"), "keep"), [100.0, 130.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || take_punch_command(checkpoint) != "remember_marker" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 3.0 { process_exit(2); }
+    let expected = take_punch_replay(args_push(args_push(args_push(args_push(args_new(), "cue"), "punch"), "out"), "keep"), [90.0, 100.0, 130.0, 0.0]);
+    let recovered = take_punch_resume(tail);
+    if len(recovered) != 3 || take_punch_command(recovered) != "catalog_take" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = take_punch_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || take_punch_command(take_punch_resume(empty)) != "remember_marker" { process_exit(5); }
+    if at(take_punch_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(take_punch_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(take_punch_resume([0, 0, -1, 0, 0])) != 0 || len(take_punch_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = take_punch_replay_chunk(take_punch_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
