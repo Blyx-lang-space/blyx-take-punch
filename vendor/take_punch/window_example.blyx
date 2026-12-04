@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use take_punch;
+
+fn main() {
+    let initial = take_punch_cursor();
+    let first = take_punch_replay_window(initial, 0, args_push(args_new(), "cue"), [90.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "cue"), "punch"), "out"), "keep");
+    let values = [90.0, 100.0, 130.0, 0.0];
+    let finished = take_punch_replay_window(first, 0, remaining, values);
+    let repeated = take_punch_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(take_punch_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
